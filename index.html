@@ -139,6 +139,12 @@ form .btn{justify-self:start}
 
 footer{border-top:1px solid var(--line);padding:26px 0 36px;font-size:.82rem;color:var(--faint)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.info-btn{position:fixed;right:20px;bottom:20px;z-index:30;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--accent);display:grid;place-items:center;box-shadow:0 4px 14px rgba(15,59,120,.12);transition:.2s}
+.info-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.info-btn svg{width:20px;height:20px}
+.info-btn .tip{position:absolute;right:52px;white-space:nowrap;background:var(--text);color:#fff;font-size:.78rem;font-weight:500;padding:6px 10px;border-radius:6px;opacity:0;pointer-events:none;transform:translateX(4px);transition:.2s}
+.info-btn:hover .tip,.info-btn:focus-visible .tip{opacity:1;transform:none}
+@media print{.info-btn{display:none}}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chips span{font-size:.78rem;font-weight:500;color:var(--accent);background:var(--accent-2);padding:5px 11px;border-radius:999px}
@@ -389,6 +395,12 @@ document.getElementById("gate-form").onsubmit = async e => {
     <div class="player-bar"><span id="player-title"></span><a id="player-link" target="_blank" rel="noopener">Instagram ↗</a></div>
   </div>
 </dialog>
+
+<!-- Προσωρινό: σύνδεσμος προς τη σελίδα κόστους (αφαιρέστε πριν την επίσημη έναρξη) -->
+<a class="info-btn" href="breakdown_of_fees/" aria-label="Κόστος & συντήρηση">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>
+  <span class="tip">Κόστος & συντήρηση</span>
+</a>
 
 <footer>
   <div class="wrap">

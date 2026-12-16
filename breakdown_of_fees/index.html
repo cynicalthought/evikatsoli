@@ -32,6 +32,9 @@ html.locked #gate{display:flex;min-height:100vh;align-items:center;justify-conte
 
 /* layout */
 header.top{background:#fff;border-bottom:1px solid var(--line);padding:34px 0 30px}
+.back{display:inline-block;font-size:.85rem;font-weight:600;color:var(--accent);text-decoration:none;margin-bottom:18px}
+.back:hover{text-decoration:underline}
+@media print{.back{display:none}}
 .kicker{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 h1.title{font-family:var(--serif);font-size:2rem;line-height:1.2;margin:8px 0 10px}
 .sub{color:var(--muted);max-width:640px}
@@ -112,6 +115,7 @@ footer{text-align:center;color:var(--faint);font-size:.8rem;padding:10px 0 40px}
 
 <header class="top">
   <div class="wrap">
+    <a class="back" href="../">← Επιστροφή στον ιστότοπο</a>
     <div class="kicker">Πρόταση συνεργασίας · evikatsoli.gr</div>
     <h1 class="title">Τι κοστίζει ο ιστότοπός σας — και τι περιλαμβάνει</h1>
     <p class="sub">Μια απλή εξήγηση για τη <b>μία φορά</b> χρέωση της επίσημης έναρξης και τη <b>μηνιαία</b> συντήρηση, ώστε να ξέρετε ακριβώς τι πληρώνετε και γιατί.</p>
