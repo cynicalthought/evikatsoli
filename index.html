@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Εύη Κατσώλη — Δημοσιογράφος</title>
 <meta name="description" content="Εύη Κατσώλη — Δημοσιογράφος. Οικονομικό, κοινωνικό και πολιτικό ρεπορτάζ. Πλήρες αρχείο δημοσιεύσεων στο enikos.gr και στο enikonomia.gr.">
+<meta name="robots" content="noindex, nofollow">
+<script>
+/* Προσωρινή πρόσβαση με κωδικό όσο το site είναι υπό κατασκευή (απλό φίλτρο, όχι ασφάλεια). */
+if (!document.cookie.split("; ").includes("ek_access=1")) document.documentElement.classList.add("locked");
+</script>
+<style>
+html.locked body > *:not(#gate){display:none!important}
+#gate{display:none}
+html.locked #gate{display:flex;min-height:100vh;align-items:center;justify-content:center;background:#F6F7F9;padding:24px;font-family:"Inter",system-ui,sans-serif}
+#gate form{width:100%;max-width:360px;background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:32px 28px;display:grid;gap:14px;box-shadow:0 8px 30px rgba(15,59,120,.06)}
+#gate h1{font-size:1.3rem;font-weight:700;color:#15181E}
+#gate p{font-size:.88rem;color:#5E6470;margin-top:-6px}
+#gate input{height:44px;border:1px solid #E3E6EB;border-radius:6px;padding:0 12px;font-size:.95rem}
+#gate input:focus{outline:2px solid #E8EEF7;border-color:#0F3B78}
+#gate button{height:44px;border:0;border-radius:6px;background:#0F3B78;color:#fff;font-weight:600;font-size:.95rem;cursor:pointer}
+#gate button:hover{background:#0A2C5A}
+#gate .err{font-size:.85rem;color:#C62828;min-height:1.2em}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
@@ -150,6 +168,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+
+<div id="gate">
+  <form id="gate-form" autocomplete="off">
+    <h1>Εύη Κατσώλη</h1>
+    <p>Ο ιστότοπος είναι υπό κατασκευή. Εισάγετε τον κωδικό πρόσβασης.</p>
+    <input id="gate-pw" type="password" placeholder="Κωδικός" aria-label="Κωδικός" required autofocus>
+    <button type="submit">Είσοδος</button>
+    <div class="err" id="gate-err"></div>
+  </form>
+</div>
+<script>
+document.getElementById("gate-form").onsubmit = async e => {
+  e.preventDefault();
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(document.getElementById("gate-pw").value));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (hex === "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918") {
+    document.cookie = "ek_access=1; max-age=" + 60 * 60 * 24 * 30 + "; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+    document.documentElement.classList.remove("locked");
+  } else {
+    document.getElementById("gate-err").textContent = "Λάθος κωδικός.";
+  }
+};
+</script>
 
 <div class="topbar"><div class="wrap"><span id="today"></span><span class="src-note">Δημοσιεύσεις από enikos.gr · enikonomia.gr</span></div></div>
 
