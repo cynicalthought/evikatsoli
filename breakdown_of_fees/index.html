@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Πρόταση κόστους — evikatsoli.gr</title>
+<title>Συντήρηση ιστοτόπου — evikatsoli.gr</title>
 <script>
 /* Ξεχωριστός κωδικός για τη σελίδα κόστους (απλό φίλτρο, όχι ασφάλεια). */
 if (!document.cookie.split("; ").includes("ek_strategy=1")) document.documentElement.classList.add("locked");
@@ -44,7 +44,7 @@ h1.title{font-family:var(--serif);font-size:2rem;line-height:1.2;margin:8px 0 10
 .seg button{border:0;background:none;padding:7px 14px;border-radius:6px;font-size:.85rem;font-weight:500;color:var(--muted)}
 .seg button.on{background:var(--accent);color:#fff}
 
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 8px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:22px 0 8px}
 .sum{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
 .sum .lbl{font-size:.8rem;color:var(--muted);font-weight:500}
 .sum .big{font-size:2rem;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
@@ -110,8 +110,8 @@ footer{text-align:center;color:var(--faint);font-size:.8rem;padding:10px 0 40px}
 
 <div id="gate">
   <form id="gate-form" autocomplete="off">
-    <h1>Πρόταση κόστους</h1>
-    <p>Εισαγάγετε τον κωδικό για να δείτε την πρόταση.</p>
+    <h1>Συντήρηση ιστοτόπου</h1>
+    <p>Εισαγάγετε τον κωδικό για να δείτε τη σελίδα.</p>
     <input id="gate-pw" type="password" placeholder="Κωδικός" aria-label="Κωδικός" required autofocus>
     <button type="submit">Είσοδος</button>
     <div class="err" id="gate-err"></div>
@@ -121,9 +121,9 @@ footer{text-align:center;color:var(--faint);font-size:.8rem;padding:10px 0 40px}
 <header class="top">
   <div class="wrap">
     <a class="back" href="../">← Επιστροφή στον ιστότοπο</a>
-    <div class="kicker">Πρόταση συνεργασίας · evikatsoli.gr</div>
-    <h1 class="title">Τι κοστίζει ο ιστότοπός σας — και τι περιλαμβάνει</h1>
-    <p class="sub">Μια απλή εξήγηση για τη <b>μία φορά</b> χρέωση της επίσημης έναρξης και τη <b>μηνιαία</b> συντήρηση, ώστε να ξέρετε ακριβώς τι πληρώνετε και γιατί.</p>
+    <div class="kicker">Μηνιαία συντήρηση · evikatsoli.gr</div>
+    <h1 class="title">Η μηνιαία συντήρηση του ιστοτόπου σας</h1>
+    <p class="sub">Μια απλή εξήγηση για το τι περιλαμβάνει η μηνιαία συντήρηση, πού πηγαίνει κάθε ευρώ και γιατί χρειάζεται — ώστε να ξέρετε ακριβώς τι πληρώνετε.</p>
     <div class="prep" id="prep"></div>
     <div class="controls">
       <div class="seg" id="seg-bill"><button data-v="month" class="on">Μηνιαία πληρωμή</button><button data-v="year">Ετήσια προπληρωμή</button></div>
@@ -134,35 +134,26 @@ footer{text-align:center;color:var(--faint);font-size:.8rem;padding:10px 0 40px}
 
 <main class="wrap">
   <div class="summary">
-    <div class="sum"><div class="lbl">Μία φορά · κατασκευή & έναρξη</div><div class="big" id="s-setup"></div><div class="note">Πληρώνεται μία φορά, πριν την έναρξη.</div></div>
     <div class="sum hl"><div class="lbl" id="s-rec-lbl"></div><div class="big" id="s-rec"></div><div id="s-rec-note"></div></div>
-    <div class="sum"><div class="lbl">Σύνολο πρώτου έτους</div><div class="big" id="s-year1"></div><div class="note" id="s-year1-note"></div></div>
+    <div class="sum"><div class="lbl">Κόστος ανά έτος</div><div class="big" id="s-year1"></div><div class="note" id="s-year1-note"></div></div>
   </div>
 
   <section>
-    <h2><span class="n">1</span>Μία φορά: κατασκευή & επίσημη έναρξη</h2>
-    <p class="intro">Παρακάτω φαίνεται η πραγματική αξία κάθε εργασίας, με τις τρέχουσες τιμές της αγοράς στην Αθήνα. Ως μία από τις πρώτες μου συνεργασίες, εφαρμόζω δύο εκπτώσεις, ώστε να πληρώσετε μόνο ένα μικρό μέρος.</p>
-    <ul class="items" id="setup-items"></ul>
-    <div class="total"><span>Πληρώνετε</span><span id="setup-total"></span></div>
-    <div class="save" id="setup-save"></div>
-  </section>
-
-  <section>
-    <h2><span class="n">2</span>Κάθε μήνα: συντήρηση & φροντίδα</h2>
+    <h2><span class="n">1</span>Κάθε μήνα: συντήρηση & φροντίδα</h2>
     <p class="intro">Ο ιστότοπος δείχνει αυτόματα κάθε νέο σας άρθρο από το enikos.gr και το enikonomia.gr. Η μηνιαία συνδρομή εξασφαλίζει ότι αυτό συνεχίζει να δουλεύει σωστά — και ότι κάποιος το φροντίζει.</p>
     <div class="incl" id="incl"></div>
     <div class="excl" id="excl"></div>
   </section>
 
   <section>
-    <h2><span class="n">3</span>Πού πηγαίνει η μηνιαία χρέωση</h2>
+    <h2><span class="n">2</span>Πού πηγαίνει η μηνιαία χρέωση</h2>
     <p class="intro">Η φιλοξενία είναι δωρεάν, οπότε σχεδόν όλη η χρέωση αφορά χρόνο εργασίας: έλεγχο, ενημερώσεις και επισκευές όταν αλλάζουν τα sites των μέσων.</p>
     <div class="bar" id="bar"></div>
     <div class="legend" id="legend"></div>
   </section>
 
   <section class="faq">
-    <h2><span class="n">4</span>Συχνές ερωτήσεις</h2>
+    <h2><span class="n">3</span>Συχνές ερωτήσεις</h2>
     <p class="intro"></p>
     <details><summary>Γιατί μηνιαία χρέωση, αφού η φιλοξενία είναι δωρεάν;</summary><p>Ο ιστότοπος «διαβάζει» τις σελίδες σας στο enikos.gr και στο enikonomia.gr. Όταν αυτά τα sites αλλάζουν τον σχεδιασμό τους — συμβαίνει 1–2 φορές τον χρόνο — η αυτόματη ενημέρωση σταματά και χρειάζεται επισκευή. Η συνδρομή καλύπτει αυτή τη φροντίδα, χωρίς έκπληξη στο κόστος.</p></details>
     <details><summary>Σε ποιον ανήκει ο ιστότοπος;</summary><p>Σε εσάς. Το domain evikatsoli.gr καταχωρίζεται στο όνομά σας και το περιεχόμενο είναι δικό σας. Αν σταματήσουμε τη συνεργασία, σας παραδίδω όλα τα αρχεία.</p></details>
@@ -172,7 +163,7 @@ footer{text-align:center;color:var(--faint);font-size:.8rem;padding:10px 0 40px}
   </section>
 
   <section>
-    <h2><span class="n">5</span>Όροι με μια ματιά</h2>
+    <h2><span class="n">4</span>Όροι με μια ματιά</h2>
     <p class="intro"></p>
     <ul class="terms" id="terms"></ul>
   </section>
@@ -195,22 +186,6 @@ const CONFIG = {
   includedHours: 1,
   extraHourly: 35,
   hoursPerMonth: 1.5,                   // μέσος χρόνος εργασίας/μήνα (για το γράφημα)
-  // Εργασίες με τιμή αγοράς (Αθήνα, ελεύθερος επαγγελματίας)
-  setup: [
-    ["Σχεδιασμός & κατασκευή ιστοσελίδας", "Επαγγελματικός σχεδιασμός, προσαρμοσμένος σε κινητά και υπολογιστές, προφίλ, βιογραφικό και φόρμα επικοινωνίας.", 700],
-    ["Αρχείο άρθρων με αναζήτηση", "Συλλογή όλων των άρθρων σας από enikos.gr και enikonomia.gr (77.000+), με αναζήτηση και φίλτρα ανά έτος, θέμα και μέσο.", 450],
-    ["Ενότητα video reports", "Τα video σας από το Instagram, με δικό τους player μέσα στον ιστότοπο.", 150],
-    ["Δική σας διεύθυνση: evikatsoli.gr", "Καταχώριση του domain στο όνομά σας και σύνδεση με τον ιστότοπο. Περιλαμβάνει το κόστος του domain για τον 1ο χρόνο.", 30],
-    ["Επίσημη έναρξη", "Αφαίρεση του προσωρινού κωδικού, τελικοί έλεγχοι, προσθήκη φωτογραφίας και email επικοινωνίας.", 60],
-    ["Εμφάνιση στη Google", "Ρύθμιση ώστε ο ιστότοπος να εμφανίζεται στις αναζητήσεις με το όνομά σας (Google Search Console, χάρτης σελίδων).", 50],
-    ["Αυτόματη ενημέρωση άρθρων", "Κάθε μέρα ο ιστότοπος προσθέτει μόνος του τα νέα σας άρθρα.", 160]
-  ],
-  // Εκπτώσεις — ρυθμίζονται ώστε το τελικό ποσό να είναι setupPrice
-  setupPrice: 150,
-  discounts: [
-    ["Έκπτωση πρώτης συνεργασίας", "Ως μία από τις πρώτες μου συνεργασίες, σε αντάλλαγμα για τη δυνατότητα να παρουσιάζω τον ιστότοπο στο portfolio μου."],
-    ["Έκπτωση ετήσιας συνεργασίας", "Ισχύει με συμφωνία μηνιαίας συντήρησης {M} μηνών.", 400]
-  ],
   included: [
     ["Αυτόματη προσθήκη νέων άρθρων", "Καθημερινά, από enikos.gr και enikonomia.gr."],
     ["Επισκευή όταν αλλάζουν τα μέσα", "Αν το enikos ή το enikonomia αλλάξει τη σελίδα του, το διορθώνω χωρίς επιπλέον χρέωση."],
@@ -246,15 +221,10 @@ const eur = n => "€" + (Math.round(n * 100) / 100).toLocaleString("el-GR", {mi
 const vatTag = () => withVat ? "με ΦΠΑ" : "+ ΦΠΑ";
 
 function render() {
-  const marketTotal = C.setup.reduce((a, s) => a + s[2], 0);
-  const setupTotal = C.setupPrice;
-  const fixedDisc = C.discounts.reduce((a, d) => a + (d[2] || 0), 0);
-  const discs = C.discounts.map(d => [d[0], d[1].replace("{M}", C.foundingMonths), d[2] != null ? d[2] : marketTotal - setupTotal - fixedDisc]);
   const paidMonths = 12 - C.annualFreeMonths;
   const yearFound = C.monthlyFounding * (bill === "year" ? paidMonths : 12);
 
   $("#prep").textContent = `Για: ${C.client} · Από: ${C.provider} · ${C.date}`;
-  $("#s-setup").innerHTML = `${eur(v(setupTotal))} <small>${vatTag()}</small><s>${eur(v(marketTotal))}</s>`;
   if (bill === "month") {
     $("#s-rec-lbl").textContent = "Μηνιαία συντήρηση";
     $("#s-rec").innerHTML = `${eur(v(C.monthlyFounding))}<small>/μήνα</small><s>${eur(v(C.monthlyFull))}</s>`;
@@ -264,14 +234,8 @@ function render() {
     $("#s-rec").innerHTML = `${eur(v(C.monthlyFounding * paidMonths))}<small>/έτος</small><s>${eur(v(C.monthlyFounding * 12))}</s>`;
     $("#s-rec-note").innerHTML = `<span class="badge">${C.annualFreeMonths} μήνες δωρεάν</span>`;
   }
-  $("#s-year1").innerHTML = `${eur(v(setupTotal + yearFound))} <small>${vatTag()}</small>`;
-  $("#s-year1-note").textContent = `Έναρξη + ${bill === "year" ? "ετήσια προπληρωμή" : "12 μήνες συντήρησης"}.`;
-
-  $("#setup-items").innerHTML = C.setup.map(([t, d, p]) => `<li><div><b>${t}</b><span class="d">${d}</span></div><div class="price">${eur(v(p))}</div></li>`).join("")
-    + `<li class="sub"><div>Αξία αγοράς</div><div class="price">${eur(v(marketTotal))}</div></li>`
-    + discs.map(([t, d, p]) => `<li class="disc"><div><b>${t}</b><span class="d">${d}</span></div><div class="price">−${eur(v(p))}</div></li>`).join("");
-  $("#setup-total").innerHTML = `<s>${eur(v(marketTotal))}</s>${eur(v(setupTotal))} ${vatTag()}`;
-  $("#setup-save").textContent = `Εξοικονομείτε ${eur(v(marketTotal - setupTotal))} (${Math.round((1 - setupTotal / marketTotal) * 100)}%) σε σχέση με την τιμή αγοράς.`;
+  $("#s-year1").innerHTML = `${eur(v(yearFound))} <small>${vatTag()}</small>`;
+  $("#s-year1-note").textContent = bill === "year" ? `Με ετήσια προπληρωμή (${C.annualFreeMonths} μήνες δωρεάν).` : `12 μήνες × ${eur(v(C.monthlyFounding))}. Με ετήσια προπληρωμή: ${eur(v(C.monthlyFounding * paidMonths))}.`;
 
   $("#incl").innerHTML = C.included.map(([t, d]) => `<div><div><b>${t.replace("{H}", C.includedHours)}</b><span>${d}</span></div></div>`).join("");
   $("#excl").innerHTML = `<b>Εκτός πακέτου:</b> επιπλέον ώρες εργασίας ${eur(v(C.extraHourly))}/ώρα ${vatTag()}. Νέες λειτουργίες ή επανασχεδιασμός με ξεχωριστή, γραπτή προσφορά.`;
@@ -289,7 +253,6 @@ function render() {
     `Οι τιμές είναι ${withVat ? "με" : "χωρίς"} ΦΠΑ ${C.vat * 100}%.`,
     `Εισαγωγική τιμή ${eur(v(C.monthlyFounding))}/μήνα για τους πρώτους ${C.foundingMonths} μήνες· μετά ${eur(v(C.monthlyFull))}/μήνα.`,
     `Με ετήσια προπληρωμή, ${C.annualFreeMonths} μήνες δωρεάν.`,
-    `Η εφάπαξ χρέωση (${eur(v(C.setupPrice))} αντί ${eur(v(C.setup.reduce((a, s) => a + s[2], 0)))}) πληρώνεται πριν την επίσημη έναρξη· οι εκπτώσεις ισχύουν με συμφωνία συντήρησης ${C.foundingMonths} μηνών.`,
     `Το domain και το περιεχόμενο ανήκουν σε εσάς.`,
     `Κόστη τρίτων (π.χ. επαγγελματικό email) μόνο αν τα ζητήσετε, στο κόστος.`
   ].map(t => `<li>${t}</li>`).join("");
