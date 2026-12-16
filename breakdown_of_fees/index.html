@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Πρόταση κόστους — evikatsoli.gr</title>
+<script>
+/* Ξεχωριστός κωδικός για τη σελίδα κόστους (απλό φίλτρο, όχι ασφάλεια). */
+if (!document.cookie.split("; ").includes("ek_strategy=1")) document.documentElement.classList.add("locked");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--alt:#F6F7F9;--text:#15181E;--muted:#5E6470;--faint:#8B909A;--line:#E3E6EB;--accent:#0F3B78;--accent-2:#E8EEF7;--green:#1E7A46;--green-2:#E6F4EC;--sans:"Inter",system-ui,sans-serif;--serif:"Noto Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--alt);color:var(--text);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+
+/* gate */
+html.locked body>*:not(#gate){display:none!important}
+#gate{display:none}
+html.locked #gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+#gate form{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px 28px;display:grid;gap:14px}
+#gate h1{font-size:1.25rem}
+#gate p{font-size:.88rem;color:var(--muted);margin-top:-6px}
+#gate input{height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;font-size:.95rem}
+#gate button{height:44px;border:0;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+#gate .err{font-size:.85rem;color:#C62828;min-height:1.2em}
+
+/* layout */
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:34px 0 30px}
+.kicker{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1.title{font-family:var(--serif);font-size:2rem;line-height:1.2;margin:8px 0 10px}
+.sub{color:var(--muted);max-width:640px}
+.prep{margin-top:14px;font-size:.82rem;color:var(--faint)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:6px;font-size:.85rem;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 8px}
+.sum{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.sum .lbl{font-size:.8rem;color:var(--muted);font-weight:500}
+.sum .big{font-size:2rem;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
+.sum .big small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.sum .note{font-size:.8rem;color:var(--faint);margin-top:6px}
+.sum s{color:var(--faint);font-size:1rem;font-weight:500;margin-left:6px}
+.sum.hl{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-2)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;color:var(--green);background:var(--green-2);padding:3px 8px;border-radius:999px;margin-top:8px}
+
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;margin:20px 0}
+section h2{font-size:1.2rem;font-weight:700;display:flex;gap:12px;align-items:center}
+section h2 .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem;display:grid;place-items:center;flex:none}
+section .intro{color:var(--muted);margin:8px 0 18px}
+.items{list-style:none}
+.items li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.items li b{display:block;font-weight:600}
+.items li span.d{font-size:.88rem;color:var(--muted)}
+.items .price{font-weight:600;white-space:nowrap;text-align:right}
+.items .price small{display:block;font-weight:400;font-size:.75rem;color:var(--faint)}
+.total{display:flex;justify-content:space-between;padding:14px 0 0;border-top:2px solid var(--text);font-weight:700;font-size:1.05rem}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.incl>div{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.incl>div::before{content:"✓";color:var(--green);font-weight:700}
+.incl b{font-weight:600}
+.incl span{display:block;font-size:.86rem;color:var(--muted)}
+.excl{margin-top:18px;padding:14px 16px;background:var(--alt);border-radius:8px;font-size:.88rem;color:var(--muted)}
+
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--line);margin:6px 0 14px}
+.bar i{display:block;height:100%}
+.legend{display:grid;gap:10px}
+.legend>div{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:start}
+.legend i{width:12px;height:12px;border-radius:3px;margin-top:5px}
+.legend b{font-weight:600}
+.legend span.d{display:block;font-size:.85rem;color:var(--muted)}
+.legend .v{font-weight:600;white-space:nowrap}
+
+.faq details{border-top:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--accent);font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--muted);margin-top:8px;font-size:.92rem}
+.terms{list-style:none;display:grid;gap:8px;font-size:.92rem;color:var(--muted)}
+.terms li::before{content:"•";color:var(--accent);margin-right:8px}
+footer{text-align:center;color:var(--faint);font-size:.8rem;padding:10px 0 40px}
+
+@media(max-width:720px){
+  .summary{grid-template-columns:1fr}
+  .incl{grid-template-columns:1fr}
+  h1.title{font-size:1.6rem}
+  section{padding:22px 18px}
+}
+@media print{
+  body{background:#fff}.controls{display:none}section,.sum{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form id="gate-form" autocomplete="off">
+    <h1>Πρόταση κόστους</h1>
+    <p>Εισαγάγετε τον κωδικό για να δείτε την πρόταση.</p>
+    <input id="gate-pw" type="password" placeholder="Κωδικός" aria-label="Κωδικός" required autofocus>
+    <button type="submit">Είσοδος</button>
+    <div class="err" id="gate-err"></div>
+  </form>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Πρόταση συνεργασίας · evikatsoli.gr</div>
+    <h1 class="title">Τι κοστίζει ο ιστότοπός σας — και τι περιλαμβάνει</h1>
+    <p class="sub">Μια απλή εξήγηση για τη <b>μία φορά</b> χρέωση της επίσημης έναρξης και τη <b>μηνιαία</b> συντήρηση, ώστε να ξέρετε ακριβώς τι πληρώνετε και γιατί.</p>
+    <div class="prep" id="prep"></div>
+    <div class="controls">
+      <div class="seg" id="seg-bill"><button data-v="month" class="on">Μηνιαία πληρωμή</button><button data-v="year">Ετήσια προπληρωμή</button></div>
+      <div class="seg" id="seg-vat"><button data-v="0" class="on">Χωρίς ΦΠΑ</button><button data-v="1">Με ΦΠΑ 24%</button></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="summary">
+    <div class="sum"><div class="lbl">Μία φορά · επίσημη έναρξη</div><div class="big" id="s-setup"></div><div class="note">Πληρώνεται μία φορά, πριν την έναρξη.</div></div>
+    <div class="sum hl"><div class="lbl" id="s-rec-lbl"></div><div class="big" id="s-rec"></div><div id="s-rec-note"></div></div>
+    <div class="sum"><div class="lbl">Σύνολο πρώτου έτους</div><div class="big" id="s-year1"></div><div class="note" id="s-year1-note"></div></div>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span>Μία φορά: επίσημη έναρξη</h2>
+    <p class="intro">Ο ιστότοπος είναι ήδη έτοιμος. Αυτή η χρέωση καλύπτει ό,τι χρειάζεται για να βγει επίσημα στο internet, με δική σας διεύθυνση, και να ενημερώνεται μόνος του.</p>
+    <ul class="items" id="setup-items"></ul>
+    <div class="total"><span>Σύνολο</span><span id="setup-total"></span></div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Κάθε μήνα: συντήρηση & φροντίδα</h2>
+    <p class="intro">Ο ιστότοπος δείχνει αυτόματα κάθε νέο σας άρθρο από το enikos.gr και το enikonomia.gr. Η μηνιαία συνδρομή εξασφαλίζει ότι αυτό συνεχίζει να δουλεύει σωστά — και ότι κάποιος το φροντίζει.</p>
+    <div class="incl" id="incl"></div>
+    <div class="excl" id="excl"></div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Πού πηγαίνει η μηνιαία χρέωση</h2>
+    <p class="intro">Η φιλοξενία είναι δωρεάν, οπότε σχεδόν όλη η χρέωση αφορά χρόνο εργασίας: έλεγχο, ενημερώσεις και επισκευές όταν αλλάζουν τα sites των μέσων.</p>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="faq">
+    <h2><span class="n">4</span>Συχνές ερωτήσεις</h2>
+    <p class="intro"></p>
+    <details><summary>Γιατί μηνιαία χρέωση, αφού η φιλοξενία είναι δωρεάν;</summary><p>Ο ιστότοπος «διαβάζει» τις σελίδες σας στο enikos.gr και στο enikonomia.gr. Όταν αυτά τα sites αλλάζουν τον σχεδιασμό τους — συμβαίνει 1–2 φορές τον χρόνο — η αυτόματη ενημέρωση σταματά και χρειάζεται επισκευή. Η συνδρομή καλύπτει αυτή τη φροντίδα, χωρίς έκπληξη στο κόστος.</p></details>
+    <details><summary>Σε ποιον ανήκει ο ιστότοπος;</summary><p>Σε εσάς. Το domain evikatsoli.gr καταχωρίζεται στο όνομά σας και το περιεχόμενο είναι δικό σας. Αν σταματήσουμε τη συνεργασία, σας παραδίδω όλα τα αρχεία.</p></details>
+    <details><summary>Τι γίνεται αν θέλω κάτι καινούργιο;</summary><p>Μικρές αλλαγές (κείμενα, φωτογραφίες, νέα video) περιλαμβάνονται στις ώρες του μήνα. Για μεγαλύτερες προσθήκες σας δίνω πρώτα γραπτή προσφορά — τίποτα δεν χρεώνεται χωρίς τη συμφωνία σας.</p></details>
+    <details><summary>Μπορώ να σταματήσω;</summary><p id="faq-stop"></p></details>
+    <details><summary>Υπάρχουν άλλα κόστη;</summary><p>Όχι, εκτός αν ζητήσετε κάτι που πληρώνεται σε τρίτους (π.χ. επαγγελματικό email). Αυτά σας τα λέω από πριν και τα πληρώνετε στο κόστος, χωρίς προσαύξηση.</p></details>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>Όροι με μια ματιά</h2>
+    <p class="intro"></p>
+    <ul class="terms" id="terms"></ul>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+/* ============================================================
+   ΡΥΘΜΙΣΕΙΣ — αλλάξτε τιμές/κείμενα μόνο εδώ
+   ============================================================ */
+const CONFIG = {
+  client: "Εύη Κατσώλη",
+  provider: "[Το όνομά σας]",          // ← το όνομά σας / της επιχείρησής σας
+  date: "Δεκέμβριος 2026",
+  vat: 0.24,
+  monthlyFull: 55,                      // κανονική μηνιαία τιμή
+  monthlyFounding: 40,                  // εισαγωγική τιμή
+  foundingMonths: 12,                   // διάρκεια εισαγωγικής τιμής
+  annualFreeMonths: 2,                  // ετήσια προπληρωμή: δωρεάν μήνες
+  includedHours: 1,
+  extraHourly: 35,
+  hoursPerMonth: 1.5,                   // μέσος χρόνος εργασίας/μήνα (για το γράφημα)
+  setup: [
+    ["Δική σας διεύθυνση: evikatsoli.gr", "Καταχώριση του domain στο όνομά σας και σύνδεση με τον ιστότοπο. Περιλαμβάνει το κόστος του domain για τον 1ο χρόνο.", 30],
+    ["Επίσημη έναρξη", "Αφαίρεση του προσωρινού κωδικού, τελικοί έλεγχοι σε κινητό και υπολογιστή, προσθήκη φωτογραφίας και email επικοινωνίας.", 40],
+    ["Εμφάνιση στη Google", "Ρύθμιση ώστε ο ιστότοπος να εμφανίζεται στις αναζητήσεις με το όνομά σας (Google Search Console, χάρτης σελίδων).", 30],
+    ["Αυτόματη ενημέρωση άρθρων", "Κάθε μέρα ο ιστότοπος προσθέτει μόνος του τα νέα σας άρθρα από enikos.gr και enikonomia.gr.", 50]
+  ],
+  included: [
+    ["Αυτόματη προσθήκη νέων άρθρων", "Καθημερινά, από enikos.gr και enikonomia.gr."],
+    ["Επισκευή όταν αλλάζουν τα μέσα", "Αν το enikos ή το enikonomia αλλάξει τη σελίδα του, το διορθώνω χωρίς επιπλέον χρέωση."],
+    ["Νέα video reports", "Προσθήκη των νέων σας video στην ενότητα «Στην κάμερα»."],
+    ["Φιλοξενία & domain", "Ο ιστότοπος online 24/7 και ανανέωση του evikatsoli.gr."],
+    ["Έλεγχος λειτουργίας", "Τακτικός έλεγχος ότι όλα δουλεύουν σε κινητά και υπολογιστές."],
+    ["{H} ώρα αλλαγών τον μήνα", "Αλλαγές σε κείμενα, βιογραφικό, φωτογραφίες ή μικρές προσθήκες."]
+  ],
+  costs: [            // [όνομα, περιγραφή, €/μήνα ή "work", χρώμα]
+    ["Φιλοξενία", "Δωρεάν (GitHub Pages / Cloudflare).", 0, "#B9C3D3"],
+    ["Domain evikatsoli.gr", "Ετήσια ανανέωση, επιμερισμένη ανά μήνα.", 1.5, "#7FA0CF"],
+    ["Εργαλεία & λογισμικό", "Συνδρομές σε εργαλεία ανάπτυξης και AI, επιμερισμένες.", 7, "#3E6AA8"],
+    ["Χρόνος εργασίας", "Έλεγχοι, ενημερώσεις, επισκευές και αλλαγές.", "work", "#0F3B78"]
+  ]
+};
+
+/* ---------- gate ---------- */
+document.getElementById("gate-form").onsubmit = async e => {
+  e.preventDefault();
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(document.getElementById("gate-pw").value));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (hex === "73dff70e25ad51ca765a584eef93a1cd909527e2ef4860e0b12f0a7e7ae1979a") {
+    document.cookie = "ek_strategy=1; max-age=" + 60 * 60 * 24 * 30 + "; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+    document.documentElement.classList.remove("locked");
+  } else document.getElementById("gate-err").textContent = "Λάθος κωδικός.";
+};
+
+/* ---------- render ---------- */
+const C = CONFIG, $ = s => document.querySelector(s);
+let bill = "month", withVat = false;
+const v = n => withVat ? n * (1 + C.vat) : n;
+const eur = n => "€" + (Math.round(n * 100) / 100).toLocaleString("el-GR", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+const vatTag = () => withVat ? "με ΦΠΑ" : "+ ΦΠΑ";
+
+function render() {
+  const setupTotal = C.setup.reduce((a, s) => a + s[2], 0);
+  const paidMonths = 12 - C.annualFreeMonths;
+  const yearFound = C.monthlyFounding * (bill === "year" ? paidMonths : 12);
+
+  $("#prep").textContent = `Για: ${C.client} · Από: ${C.provider} · ${C.date}`;
+  $("#s-setup").innerHTML = `${eur(v(setupTotal))} <small>${vatTag()}</small>`;
+  if (bill === "month") {
+    $("#s-rec-lbl").textContent = "Μηνιαία συντήρηση";
+    $("#s-rec").innerHTML = `${eur(v(C.monthlyFounding))}<small>/μήνα</small><s>${eur(v(C.monthlyFull))}</s>`;
+    $("#s-rec-note").innerHTML = `<span class="badge">Εισαγωγική τιμή για ${C.foundingMonths} μήνες</span>`;
+  } else {
+    $("#s-rec-lbl").textContent = "Ετήσια συντήρηση (προπληρωμή)";
+    $("#s-rec").innerHTML = `${eur(v(C.monthlyFounding * paidMonths))}<small>/έτος</small><s>${eur(v(C.monthlyFounding * 12))}</s>`;
+    $("#s-rec-note").innerHTML = `<span class="badge">${C.annualFreeMonths} μήνες δωρεάν</span>`;
+  }
+  $("#s-year1").innerHTML = `${eur(v(setupTotal + yearFound))} <small>${vatTag()}</small>`;
+  $("#s-year1-note").textContent = `Έναρξη + ${bill === "year" ? "ετήσια προπληρωμή" : "12 μήνες συντήρησης"}.`;
+
+  $("#setup-items").innerHTML = C.setup.map(([t, d, p]) => `<li><div><b>${t}</b><span class="d">${d}</span></div><div class="price">${eur(v(p))}</div></li>`).join("");
+  $("#setup-total").textContent = `${eur(v(setupTotal))} ${vatTag()}`;
+
+  $("#incl").innerHTML = C.included.map(([t, d]) => `<div><div><b>${t.replace("{H}", C.includedHours)}</b><span>${d}</span></div></div>`).join("");
+  $("#excl").innerHTML = `<b>Εκτός πακέτου:</b> επιπλέον ώρες εργασίας ${eur(v(C.extraHourly))}/ώρα ${vatTag()}. Νέες λειτουργίες ή επανασχεδιασμός με ξεχωριστή, γραπτή προσφορά.`;
+
+  const monthly = C.monthlyFounding;
+  const fixed = C.costs.filter(c => c[2] !== "work").reduce((a, c) => a + c[2], 0);
+  const rows = C.costs.map(c => [c[0], c[1], c[2] === "work" ? monthly - fixed : c[2], c[3], c[2] === "work"]);
+  $("#bar").innerHTML = rows.filter(r => r[2] > 0).map(r => `<i style="width:${r[2] / monthly * 100}%;background:${r[3]}" title="${r[0]}"></i>`).join("");
+  $("#legend").innerHTML = rows.map(([t, d, val, col, work]) =>
+    `<div><i style="background:${col}"></i><div><b>${t}</b><span class="d">${work ? `Περίπου ${C.hoursPerMonth.toLocaleString("el-GR")} ώρες τον μήνα: ${d.toLowerCase()}` : d}</span></div><span class="v">${eur(v(val))}</span></div>`).join("") +
+    `<div style="border-top:1px solid var(--line);padding-top:10px"><i></i><b>Σύνολο ανά μήνα</b><span class="v">${eur(v(monthly))}</span></div>`;
+
+  $("#faq-stop").textContent = `Ναι. Η εισαγωγική τιμή ισχύει με δέσμευση ${C.foundingMonths} μηνών· μετά συνεχίζουμε μήνα-μήνα και μπορείτε να σταματήσετε με ειδοποίηση ενός μήνα.`;
+  $("#terms").innerHTML = [
+    `Οι τιμές είναι ${withVat ? "με" : "χωρίς"} ΦΠΑ ${C.vat * 100}%.`,
+    `Εισαγωγική τιμή ${eur(v(C.monthlyFounding))}/μήνα για τους πρώτους ${C.foundingMonths} μήνες· μετά ${eur(v(C.monthlyFull))}/μήνα.`,
+    `Με ετήσια προπληρωμή, ${C.annualFreeMonths} μήνες δωρεάν.`,
+    `Η χρέωση έναρξης πληρώνεται πριν την επίσημη έναρξη.`,
+    `Το domain και το περιεχόμενο ανήκουν σε εσάς.`,
+    `Κόστη τρίτων (π.χ. επαγγελματικό email) μόνο αν τα ζητήσετε, στο κόστος.`
+  ].map(t => `<li>${t}</li>`).join("");
+  $("#foot").textContent = `Ετοιμάστηκε για την ${C.client} · ${C.provider}`;
+}
+document.querySelectorAll(".seg").forEach(seg => seg.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  if (seg.id === "seg-bill") bill = b.dataset.v; else withVat = b.dataset.v === "1";
+  render();
+}));
+render();
+</script>
+</body>
+</html>
