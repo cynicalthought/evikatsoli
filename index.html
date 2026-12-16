@@ -146,13 +146,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .outlets .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
 .outlets span:not(.label){font-weight:600;color:var(--muted);font-size:.92rem}
 .sec-intro{color:var(--muted);margin:-8px 0 20px}
-.reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
-.reels iframe{flex:0 0 326px;height:580px;border:1px solid var(--line);border-radius:10px;background:var(--bg-alt);scroll-snap-align:start}
+.reel-nav{display:flex;align-items:center;gap:8px}
+.reel-nav a{margin-right:8px}
+.arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)!important;background:#fff!important;color:var(--text)!important;font-size:1.25rem!important;line-height:1;display:grid;place-items:center;text-decoration:none!important}
+.arrow:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+.arrow:disabled{opacity:.35;cursor:default}
+.reels{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*20px)/5);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px}
+.reels::-webkit-scrollbar{display:none}
+.reel{scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column}
+.reel .cover{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:var(--line)}
+.reel .cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.reel:hover .cover img{transform:scale(1.03)}
+.reel .cover::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.reel .playbtn{position:absolute;left:12px;bottom:12px;z-index:1;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.reel .playbtn::before{content:"";margin-left:3px;border-left:12px solid var(--accent);border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}
+.reel .meta{margin-top:12px}
+.reel h3.t{font-size:.95rem;margin-top:5px;color:var(--text)}
+.reel:hover h3.t{color:var(--accent)}
+.reel:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+dialog#player{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;margin:auto}
+dialog#player::backdrop{background:rgba(10,16,28,.82)}
+.player-box{position:relative;width:min(420px,92vw);background:#fff;border-radius:12px;overflow:hidden}
+.player-box iframe{display:block;width:100%;height:min(760px,78vh);border:0;background:var(--bg-alt)}
+.player-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:.85rem}
+.player-bar a{color:var(--accent);font-weight:600}
+.player-close{position:absolute;top:-44px;right:0;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.3rem;cursor:pointer}
+.player-close:hover{background:rgba(255,255,255,.3)}
 @media (max-width:980px){
   .profile .wrap{grid-template-columns:auto 1fr}
   .side-card{grid-column:1/-1}
   .latest,.cv,.contact{grid-template-columns:1fr}
   .grid4{grid-template-columns:repeat(2,1fr)}
+  .reels{grid-auto-columns:calc((100% - 2*20px)/3)}
   .toolbar{grid-template-columns:1fr 1fr}
   .toolbar input{grid-column:1/-1}
 }
@@ -168,6 +193,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .avatar{width:84px;height:84px;font-size:1.6rem}
   .profile h1{font-size:1.7rem}
   .grid4{grid-template-columns:1fr}
+  .reels{grid-auto-columns:62%;gap:14px}
+  .arrow{display:none!important}
   .rows a{grid-template-columns:104px 1fr;gap:12px}
   .rows h3.t{font-size:.95rem}
   form .row{grid-template-columns:1fr}
@@ -206,8 +233,8 @@ document.getElementById("gate-form").onsubmit = async e => {
   <div class="wrap">
     <a class="brand" href="#top"><b>Εύη Κατσώλη</b><span>Δημοσιογράφος</span></a>
     <nav class="main" id="nav">
-      <a href="#camera">Στην κάμερα</a>
       <a href="#latest">Τελευταία</a>
+      <a href="#camera">Στην κάμερα</a>
       <a href="#videos">Βίντεο</a>
       <a href="#archive">Αρχείο</a>
       <a href="#bio">Βιογραφικό</a>
@@ -256,17 +283,8 @@ document.getElementById("gate-form").onsubmit = async e => {
     </div>
   </div>
 
-  <!-- On camera -->
-  <section id="camera">
-    <div class="wrap">
-      <div class="sec-head"><h2>Στην κάμερα — Video reports</h2><a href="https://www.instagram.com/evikatsoli/" target="_blank" rel="noopener">Περισσότερα στο Instagram →</a></div>
-      <p class="sec-intro">Σύντομα video reports για την οικονομία και την επικαιρότητα, που παρουσιάζει για το enikos.gr.</p>
-      <div class="reels" id="reels"></div>
-    </div>
-  </section>
-
   <!-- Latest -->
-  <section id="latest" class="alt">
+  <section id="latest">
     <div class="wrap">
       <div class="sec-head"><h2>Τελευταίες δημοσιεύσεις</h2><a href="#archive">Όλο το αρχείο →</a></div>
       <div class="latest">
@@ -277,16 +295,31 @@ document.getElementById("gate-form").onsubmit = async e => {
     </div>
   </section>
 
+  <!-- On camera -->
+  <section id="camera" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Στην κάμερα</h2>
+        <div class="reel-nav">
+          <a href="https://www.instagram.com/evikatsoli/" target="_blank" rel="noopener">Instagram →</a>
+          <button class="arrow" id="reel-prev" aria-label="Προηγούμενα">‹</button>
+          <button class="arrow" id="reel-next" aria-label="Επόμενα">›</button>
+        </div>
+      </div>
+      <p class="sec-intro">Video reports για την οικονομία και την επικαιρότητα, που παρουσιάζει για το enikos.gr.</p>
+      <div class="reels" id="reels"></div>
+    </div>
+  </section>
+
   <!-- Videos -->
   <section id="videos">
     <div class="wrap">
-      <div class="sec-head"><h2>Βίντεο</h2><button id="all-videos">Όλα τα βίντεο →</button></div>
+      <div class="sec-head"><h2>Ρεπορτάζ με βίντεο</h2><button id="all-videos">Όλα →</button></div>
       <div class="grid4" id="grid-videos" style="margin-top:0"></div>
     </div>
   </section>
 
   <!-- Archive -->
-  <section id="archive">
+  <section id="archive" class="alt">
     <div class="wrap">
       <div class="sec-head"><h2>Αρχείο δημοσιεύσεων</h2><span class="label" id="arch-total"></span></div>
       <div class="toolbar">
@@ -303,7 +336,7 @@ document.getElementById("gate-form").onsubmit = async e => {
   </section>
 
   <!-- Bio -->
-  <section id="bio" class="alt">
+  <section id="bio">
     <div class="wrap">
       <div class="sec-head"><h2>Βιογραφικό</h2></div>
       <div class="cv">
@@ -322,7 +355,7 @@ document.getElementById("gate-form").onsubmit = async e => {
   </section>
 
   <!-- Contact -->
-  <section id="contact">
+  <section id="contact" class="alt">
     <div class="wrap">
       <div class="sec-head"><h2>Επικοινωνία</h2></div>
       <div class="contact">
@@ -348,6 +381,14 @@ document.getElementById("gate-form").onsubmit = async e => {
     </div>
   </section>
 </main>
+
+<dialog id="player" aria-label="Video report">
+  <div class="player-box">
+    <button class="player-close" id="player-close" aria-label="Κλείσιμο">×</button>
+    <iframe id="player-frame" title="Video report — Εύη Κατσώλη" allow="autoplay; encrypted-media" scrolling="no"></iframe>
+    <div class="player-bar"><span id="player-title"></span><a id="player-link" target="_blank" rel="noopener">Instagram ↗</a></div>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -442,12 +483,46 @@ $("#all-videos").onclick = () => { $("#f-type").value = "v"; reset(); $("#archiv
 /* ---------- Nav & form ---------- */
 $("#menu").onclick = () => $("#nav").classList.toggle("open");
 document.querySelectorAll("#nav a").forEach(a => a.onclick = () => $("#nav").classList.remove("open"));
-const secs = ["camera","latest","videos","archive","bio","contact"].map(id => document.getElementById(id));
+const secs = ["latest","camera","videos","archive","bio","contact"].map(id => document.getElementById(id));
 
-/* ---------- Instagram video reports (enikos.gr, παρουσίαση: Εύη Κατσώλη) ---------- */
-const REELS = ["DhApbV9xsWD","DgphFTkxrMG","Dgg55kOBqvG","DgTQxbdxd-x","DgNbk4iR6vF","DfhgVM_RE-F","DfFR3k0RNa0","DexKv4nxQZq","DeMe4Z-x7x8"];
-$("#reels").innerHTML = REELS.map(id =>
-  `<iframe src="https://www.instagram.com/reel/${id}/embed/" loading="lazy" title="Video report — Εύη Κατσώλη" allowtransparency="true" scrolling="no"></iframe>`).join("");
+/* ---------- Video reports (Instagram, enikos.gr — παρουσίαση: Εύη Κατσώλη) ----------
+   Για νέο video: προσθέστε γραμμή εδώ και την εικόνα assets/reels/<id>.jpg */
+const REELS = [
+  ["DhApbV9xsWD","2026-12-16","Οικονομία","Αλλάζουν τα χαρτονομίσματα του ευρώ: Πουλιά και ποτάμια στη θέση των γεφυρών"],
+  ["DgphFTkxrMG","2026-12-07","Οικονομία","Πλαφόν 10.000 ευρώ στις πληρωμές με μετρητά σε όλη την ΕΕ"],
+  ["Dgg55kOBqvG","2026-12-03","Αγορά","Black Friday & Cyber Monday: Τι αγόρασαν οι Έλληνες καταναλωτές"],
+  ["DgTQxbdxd-x","2026-11-28","Κοινωνία","«Γιορτές για Όλους»: Πρεμιέρα στις 18 Δεκεμβρίου – Τι πρέπει να γνωρίζετε"],
+  ["DgNbk4iR6vF","2026-11-26","Αγορά","Black Friday 2026: Η αγορά μπαίνει σε ρυθμό προσφορών"],
+  ["DfhgVM_RE-F","2026-11-09","Οικονομία","Επίδομα θέρμανσης: Οι αιτήσεις, οι δικαιούχοι και η πληρωμή"],
+  ["DfFR3k0RNa0","2026-10-29","Οικονομία","Η Λαγκάρντ, τα τσιρότα και η παραίτηση από την προεδρία της ΕΚΤ"],
+  ["DexKv4nxQZq","2026-10-21","Πολιτική","ΟΠΕΚΕΠΕ: Σφοδρή αντιπαράθεση Λαζαρίδη – Γιαννακοπούλου στη Βουλή"],
+  ["DeMe4Z-x7x8","2026-10-07","Κοινωνία","Νέοι κανόνες για τα σχολικά κυλικεία: Τι αλλάζει"]
+];
+$("#reels").innerHTML = REELS.map(([id, d, cat, t]) => `
+  <button class="reel" data-id="${id}" data-title="${esc(t)}" aria-label="Video: ${esc(t)}">
+    <div class="cover"><img src="assets/reels/${id}.jpg" alt="" loading="lazy"><span class="playbtn"></span></div>
+    <div class="meta"><span class="cat">${esc(cat)}</span>·<span>${fmt(d)}</span></div>
+    <h3 class="t">${esc(t)}</h3>
+  </button>`).join("");
+const reels = $("#reels"), player = $("#player");
+const step = () => reels.querySelector(".reel").getBoundingClientRect().width + 20;
+const arrows = () => { $("#reel-prev").disabled = reels.scrollLeft < 5; $("#reel-next").disabled = reels.scrollLeft + reels.clientWidth > reels.scrollWidth - 5; };
+$("#reel-prev").onclick = () => reels.scrollBy({left: -step() * 2});
+$("#reel-next").onclick = () => reels.scrollBy({left: step() * 2});
+reels.addEventListener("scroll", arrows, {passive: true}); addEventListener("resize", arrows); arrows();
+reels.addEventListener("click", e => {
+  const b = e.target.closest(".reel"); if (!b) return;
+  const link = `https://www.instagram.com/reel/${b.dataset.id}/`;
+  $("#player-frame").src = link + "embed/";
+  $("#player-link").href = link;
+  $("#player-title").textContent = "Εύη Κατσώλη · enikos.gr";
+  player.showModal();
+});
+const closePlayer = () => { player.close(); };
+$("#player-close").onclick = closePlayer;
+player.addEventListener("click", e => { if (e.target === player) closePlayer(); });
+player.addEventListener("close", () => { $("#player-frame").src = "about:blank"; });
+
 addEventListener("scroll", () => {
   let cur = ""; secs.forEach(s => { if (s.getBoundingClientRect().top < 120) cur = s.id; });
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
