@@ -57,16 +57,21 @@ nav.main a:hover,nav.main a.active{color:var(--accent);background:var(--accent-2
 
 /* Profile */
 .profile{padding:48px 0 40px;border-bottom:1px solid var(--line)}
-.profile .wrap{display:grid;grid-template-columns:auto 1fr 300px;gap:36px;align-items:start}
-.avatar{width:112px;height:112px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:2.2rem;font-weight:600;overflow:hidden}
+.profile .wrap{display:grid;grid-template-columns:auto 1fr 300px;gap:36px;align-items:stretch}
+.profile .avatar{align-self:start}
+.avatar{width:112px;height:112px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:2.2rem;font-weight:600;overflow:hidden;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .profile h1{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .profile .role{color:var(--accent);font-weight:600;margin:4px 0 14px}
 .profile p.bio{color:var(--muted);max-width:640px}
-.stats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats>div{padding:12px 0 12px 16px;border-left:1px solid var(--line)}
+.stats>div:first-child{padding-left:0;border-left:0}
 .stats div b{display:block;font-size:1.45rem;font-weight:700;line-height:1.2}
 .stats div span{font-size:.78rem;color:var(--muted)}
-.side-card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg-alt)}
+.side-card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg-alt);display:flex;flex-direction:column}
+.side-card a{flex:1;align-items:center}
 .side-card h3{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .side-card a{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:.9rem;font-weight:500}
 .side-card a:first-of-type{border-top:0}
@@ -100,8 +105,8 @@ a:hover h3.t{color:var(--accent)}
 .side-list a:first-child{padding-top:0}
 .side-list h3.t{font-size:.98rem;margin-top:4px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:28px}
-.grid4 h3.t{font-size:.98rem;margin-top:6px}
-.grid4 .meta{margin-top:10px}
+.grid4 .meta{margin-top:12px}
+.grid4 h3.t{font-size:.98rem;margin-top:6px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 
 /* Archive */
 .toolbar{display:grid;grid-template-columns:1fr repeat(4,auto);gap:10px;margin-bottom:18px}
@@ -121,14 +126,20 @@ a:hover h3.t{color:var(--accent)}
 .cv{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .cv p{color:var(--muted);margin-bottom:12px}
 .timeline{list-style:none}
-.timeline li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.timeline li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.timeline li:first-child{border-top:1px solid var(--line)}
 .timeline .y{font-weight:600;color:var(--accent);font-size:.9rem}
 .timeline b{display:block;font-weight:600}
 .timeline span{font-size:.88rem;color:var(--muted)}
 
 /* Contact */
-.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .contact p{color:var(--muted)}
+.contact-links{margin-top:22px;border-top:1px solid var(--line)}
+.contact-links a{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.contact-links span{color:var(--muted)}
+.contact-links b{font-weight:600}
+.contact-links a:hover b{color:var(--accent)}
 form{display:grid;gap:12px}
 form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 form input,form select,form textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:11px 12px;background:#fff;font-size:.92rem}
@@ -149,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chips span{font-size:.78rem;font-weight:500;color:var(--accent);background:var(--accent-2);padding:5px 11px;border-radius:999px}
 .outlets{border-bottom:1px solid var(--line);padding:16px 0}
-.outlets .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.outlets .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 .outlets span:not(.label){font-weight:600;color:var(--muted);font-size:.92rem}
 .sec-intro{color:var(--muted);margin:-8px 0 20px}
 .reel-nav{display:flex;align-items:center;gap:8px}
@@ -205,6 +216,10 @@ dialog#player::backdrop{background:rgba(10,16,28,.82)}
   .rows h3.t{font-size:.95rem}
   form .row{grid-template-columns:1fr}
   .timeline li{grid-template-columns:1fr;gap:2px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats>div:nth-child(3){padding-left:0;border-left:0}
+  .stats>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .outlets .wrap{justify-content:flex-start}
 }
 </style>
 </head>
@@ -254,8 +269,9 @@ document.getElementById("gate-form").onsubmit = async e => {
   <!-- Profile -->
   <div class="profile">
     <div class="wrap">
-      <div class="avatar" aria-hidden="true">
-        <!-- Φωτογραφία: αντικαταστήστε το «ΕΚ» με <img src="evi.jpg" alt=""> -->ΕΚ
+      <div class="avatar">
+        <!-- Προσωρινή φωτογραφία από video report του enikos — αντικαταστήστε με επαγγελματικό πορτρέτο -->
+        <img src="assets/evi.jpg" alt="Εύη Κατσώλη" width="112" height="112">
       </div>
       <div>
         <h1>Εύη Κατσώλη</h1>
@@ -265,7 +281,7 @@ document.getElementById("gate-form").onsubmit = async e => {
           <div><b>20+</b><span>χρόνια εμπειρίας</span></div>
           <div><b id="st-total">—</b><span>δημοσιεύσεις</span></div>
           <div><b id="st-videos">—</b><span>ρεπορτάζ με βίντεο</span></div>
-          <div><b>Web · Video · Radio</b><span>ειδησεογραφία σε κάθε μορφή</span></div>
+          <div><b>3</b><span>web · video · radio</span></div>
         </div>
         <div class="chips">
           <span>Οικονομία</span><span>Κοινωνία</span><span>Πολιτική</span><span>Video reporting</span><span>Ραδιόφωνο</span>
@@ -351,9 +367,8 @@ document.getElementById("gate-form").onsubmit = async e => {
           <p>Ασχολείται με το οικονομικό, κοινωνικό και πολιτικό ρεπορτάζ. Από τον Ιούλιο του 2015 εργάζεται στο enikos.gr και κάνει δημοσιογραφική επιμέλεια σε ραδιοφωνική εκπομπή στον Realfm.</p>
         </div>
         <ul class="timeline">
-          <li><span class="y">2015 – σήμερα</span><div><b>enikos.gr · enikonomia.gr</b><span>Συντάκτρια — οικονομικό, κοινωνικό και πολιτικό ρεπορτάζ</span></div></li>
-          <li><span class="y">enikos.gr</span><div><b>Video reports οικονομίας</b><span>Παρουσίαση σύντομων video reports για το enikos.gr και τα social media του</span></div></li>
-          <li><span class="y">Realfm</span><div><b>Ραδιοφωνική εκπομπή</b><span>Δημοσιογραφική επιμέλεια</span></div></li>
+          <li><span class="y">2015 – σήμερα</span><div><b>enikos.gr · enikonomia.gr</b><span>Συντάκτρια οικονομικού, κοινωνικού και πολιτικού ρεπορτάζ · Παρουσίαση video reports οικονομίας</span></div></li>
+          <li><span class="y">Σήμερα</span><div><b>Realfm 97,8</b><span>Δημοσιογραφική επιμέλεια ραδιοφωνικής εκπομπής</span></div></li>
           <li><span class="y">2005 – 2015</span><div><b>Press Time, Deal news, Αγορά, Οικονομία</b><span>Πανελλήνιες εφημερίδες και ειδησεογραφικά μέσα</span></div></li>
         </ul>
       </div>
@@ -367,6 +382,11 @@ document.getElementById("gate-form").onsubmit = async e => {
       <div class="contact">
         <div>
           <p>Για πληροφορίες, δελτία τύπου, συνεργασίες ή συνεντεύξεις, χρησιμοποιήστε τη φόρμα. Η εμπιστευτικότητα των πηγών είναι δεδομένη.</p>
+          <div class="contact-links">
+            <a href="https://www.instagram.com/evikatsoli/" target="_blank" rel="noopener"><span>Instagram</span><b>@evikatsoli</b></a>
+            <a href="https://www.enikos.gr/author/katsoli/" target="_blank" rel="noopener"><span>Άρθρα στο</span><b>enikos.gr</b></a>
+            <a href="https://www.enikonomia.gr/author/katsoli/" target="_blank" rel="noopener"><span>Άρθρα στο</span><b>enikonomia.gr</b></a>
+          </div>
         </div>
         <form id="form">
           <div class="row">
@@ -446,8 +466,8 @@ function renderHome() {
   $("#lead").innerHTML = link(L[0], `${thumb(L[0])}${meta(L[0])}<h3 class="t">${esc(L[0][0])}</h3>`);
   $("#lead").firstElementChild.classList.add("lead");
   $("#side").innerHTML = L.slice(1, 6).map(r => link(r, `${thumb(r)}<div>${meta(r)}<h3 class="t">${esc(r[0])}</h3></div>`)).join("");
-  $("#grid-latest").innerHTML = L.slice(6, 14).map(r => link(r, `${thumb(r)}<h3 class="t">${esc(r[0])}</h3>${meta(r)}`)).join("");
-  $("#grid-videos").innerHTML = META.latestVideos.slice(0, 8).map(r => link(r, `${thumb(r)}<h3 class="t">${esc(r[0])}</h3>${meta(r)}`)).join("");
+  $("#grid-latest").innerHTML = L.slice(6, 14).map(r => link(r, `${thumb(r)}${meta(r)}<h3 class="t">${esc(r[0])}</h3>`)).join("");
+  $("#grid-videos").innerHTML = META.latestVideos.slice(0, 8).map(r => link(r, `${thumb(r)}${meta(r)}<h3 class="t">${esc(r[0])}</h3>`)).join("");
   $("#st-total").textContent = num(META.total);
   $("#st-videos").textContent = num(META.videos);
   $("#src0").textContent = num(META.bySource[0]) + " άρθρα";
