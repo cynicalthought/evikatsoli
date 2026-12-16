@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εύη Κατσώλη — Δημοσιογράφος & Ρεπόρτερ</title>
+<meta name="description" content="Εύη Κατσώλη — Δημοσιογράφος. Ρεπορτάζ, αρθρογραφία και αρχείο δημοσιεύσεων.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700;7..72,800&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F0E8; --paper-2:#ECE4D8; --card:#FFFDF9;
+  --ink:#16213A; --ink-soft:#4A5268; --muted:#7D7F88;
+  --accent:#C4502F; --accent-soft:#F3DDD3; --gold:#B88A2E;
+  --line:#DCD2C3;
+  --serif:"Literata",Georgia,serif; --sans:"Commissioner",system-ui,sans-serif;
+  --radius:14px; --max:1240px;
+}
+[data-theme="dark"]{
+  --paper:#11151F; --paper-2:#181E2B; --card:#1B2230;
+  --ink:#EEE8DD; --ink-soft:#B9B6AE; --muted:#8A8C93;
+  --accent:#E3734F; --accent-soft:#3A2520; --gold:#D6AA52;
+  --line:#2A3242;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.serif{font-family:var(--serif)}
+
+/* ---------- Ticker ---------- */
+.ticker{background:var(--ink);color:var(--paper);font-size:.8rem;overflow:hidden}
+.ticker .wrap{display:flex;align-items:center;gap:18px;height:38px}
+.ticker .live{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;white-space:nowrap;color:var(--paper)}
+.ticker .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.ticker .track{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker .rail{display:inline-flex;gap:48px;white-space:nowrap;animation:scroll 60s linear infinite}
+.ticker .rail span::before{content:"◆";color:var(--accent);margin-right:12px;font-size:.6rem;vertical-align:middle}
+.ticker:hover .rail{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.ticker .date{white-space:nowrap;opacity:.7}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.brand{display:flex;align-items:center;gap:14px}
+.mono{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-family:var(--serif);font-weight:700;font-size:1.05rem;letter-spacing:.02em;position:relative}
+.mono::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--accent);opacity:.45}
+.brand b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:700;line-height:1.1}
+.brand small{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+nav.main{display:flex;gap:4px}
+nav.main a{padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--ink-soft);transition:.2s}
+nav.main a:hover,nav.main a.active{background:var(--ink);color:var(--paper)}
+.tools{display:flex;gap:8px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn svg{width:18px;height:18px}
+.menu-btn{display:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.hero h1{font-family:var(--serif);font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:.98;font-weight:800;letter-spacing:-.025em;margin:18px 0 24px}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.hero p.lede{font-size:1.15rem;color:var(--ink-soft);max-width:34em}
+.hero .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.92rem;transition:.25s;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:220px 220px var(--radius) var(--radius);overflow:hidden;background:
+  radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 55%),
+  radial-gradient(circle at 80% 80%,color-mix(in srgb,var(--gold) 45%,transparent),transparent 50%),
+  var(--ink);box-shadow:0 30px 60px -30px rgba(22,33,58,.5)}
+.portrait .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:9rem;font-weight:700;color:rgba(255,255,255,.12);letter-spacing:-.04em}
+.portrait .ph-note{position:absolute;top:24px;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.badge-float{position:absolute;bottom:22px;left:22px;right:22px;background:var(--card);color:var(--ink);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.badge-float .num{font-family:var(--serif);font-size:2rem;font-weight:800;color:var(--accent);line-height:1}
+.badge-float small{font-size:.8rem;color:var(--ink-soft);line-height:1.35}
+.hero-deco{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border:1px solid var(--line);border-radius:50%;pointer-events:none}
+
+/* ---------- Section heads ---------- */
+section{padding:72px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.sec-head h2{font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:700;letter-spacing:-.015em;line-height:1.1;margin-top:6px}
+.sec-head a.more{font-weight:600;font-size:.9rem;white-space:nowrap;border-bottom:1.5px solid var(--accent);padding-bottom:2px}
+.sec-head a.more:hover{color:var(--accent)}
+
+/* ---------- Lead story + numbered list ---------- */
+.lead-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px}
+.lead{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.3s}
+.lead:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(22,33,58,.45)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
+.thumb .art{position:absolute;inset:0;transition:transform .6s}
+.lead:hover .art,.card:hover .art{transform:scale(1.05)}
+.thumb .cat{position:absolute;top:16px;left:16px;background:var(--card);color:var(--ink);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.lead .body{padding:30px 34px 34px}
+.meta{display:flex;gap:10px;align-items:center;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
+.meta .src{font-weight:700;color:var(--ink)}
+.lead h3{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2;font-weight:700;margin:12px 0 14px;letter-spacing:-.01em}
+.lead p{color:var(--ink-soft)}
+.read{display:inline-flex;gap:8px;align-items:center;margin-top:20px;font-weight:600;color:var(--accent)}
+.read:hover{gap:14px}
+.numbered{list-style:none;counter-reset:n}
+.numbered li{counter-increment:n;display:grid;grid-template-columns:56px 1fr;gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}
+.numbered li:first-child{padding-top:0}
+.numbered li::before{content:counter(n,decimal-leading-zero);font-family:var(--serif);font-size:2rem;font-weight:800;color:var(--accent);opacity:.85;line-height:1}
+.numbered h4{font-family:var(--serif);font-size:1.08rem;line-height:1.35;font-weight:600;margin-top:4px}
+.numbered a:hover h4{color:var(--accent)}
+
+/* ---------- Archive ---------- */
+.archive{background:var(--paper-2)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:32px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);padding:9px 18px;border-radius:999px;font:600 .86rem var(--sans);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.search{margin-left:auto;position:relative}
+.search input{font:500 .9rem var(--sans);padding:11px 18px 11px 42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:260px;outline:none;transition:.2s}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.3s;animation:fade .45s both}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -26px rgba(22,33,58,.45)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.card h3{font-family:var(--serif);font-size:1.18rem;line-height:1.35;font-weight:700;margin:10px 0 10px}
+.card p{font-size:.92rem;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .read{margin-top:auto;padding-top:16px;font-size:.88rem}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
+.load{display:flex;justify-content:center;margin-top:40px}
+
+/* ---------- Profile ---------- */
+.profile .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:72px;align-items:start}
+.quote{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.3;font-style:italic;font-weight:400;position:relative;padding-top:40px}
+.quote::before{content:"“";position:absolute;top:-30px;left:-8px;font-size:7rem;color:var(--accent);font-style:normal;line-height:1}
+.quote cite{display:block;margin-top:20px;font:600 .85rem var(--sans);font-style:normal;color:var(--muted);letter-spacing:.06em}
+.profile .bio p{font-size:1.05rem;color:var(--ink-soft);margin-bottom:16px}
+.profile .bio h2{font-family:var(--serif);font-size:2.4rem;line-height:1.1;margin:8px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:22px 0 22px 18px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:800;line-height:1}
+.stats small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.timeline{list-style:none;margin-top:10px}
+.timeline li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.timeline .yr{font-weight:700;color:var(--accent);font-size:.9rem}
+.timeline b{font-family:var(--serif);font-weight:600}
+.timeline span{display:block;font-size:.88rem;color:var(--muted)}
+
+/* ---------- Outlets ---------- */
+.outlets{padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.outlets .wrap{display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:space-between}
+.outlets .lbl{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.outlets .logo{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--ink-soft);opacity:.75;transition:.2s}
+.outlets .logo:hover{opacity:1;color:var(--accent)}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--ink);color:var(--paper);border-radius:28px;margin:72px auto;max-width:var(--max);padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:10px 0 18px}
+.contact h2 em{color:var(--accent);font-weight:400}
+.contact p{opacity:.75;max-width:28em}
+.contact .eyebrow{color:var(--gold)}
+.socials{display:flex;gap:10px;margin-top:28px}
+.socials a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:.2s}
+.socials a:hover{background:var(--accent);border-color:var(--accent)}
+.socials svg{width:18px;height:18px}
+form{display:grid;gap:14px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form input,form textarea,form select{width:100%;font:500 .95rem var(--sans);padding:15px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;outline:none;transition:.2s}
+form select option{color:#000}
+form input::placeholder,form textarea::placeholder{color:rgba(255,255,255,.45)}
+form input:focus,form textarea:focus,form select:focus{border-color:var(--accent);background:rgba(255,255,255,.1)}
+form textarea{min-height:130px;resize:vertical}
+form button{justify-self:start;background:var(--accent);border:0;color:#fff;font:700 .95rem var(--sans);padding:15px 30px;border-radius:999px;cursor:pointer;transition:.2s}
+form button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.form-msg{font-size:.88rem;color:var(--gold);min-height:1.2em}
+
+/* ---------- Footer ---------- */
+footer{padding:36px 0 48px;font-size:.85rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;gap:20px}
+footer a:hover{color:var(--accent)}
+
+.to-top{position:fixed;right:24px;bottom:24px;opacity:0;pointer-events:none;transition:.3s;background:var(--accent);color:#fff;border:0}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1020px){
+  .hero .wrap,.lead-grid,.profile .wrap,.contact{grid-template-columns:1fr}
+  .portrait{max-width:420px;width:100%;margin:0 auto}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .contact{margin:48px 20px;padding:44px 32px}
+}
+@media (max-width:820px){
+  nav.main{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--paper);padding:12px 20px 20px;border-bottom:1px solid var(--line)}
+  nav.main.open{display:flex}
+  .menu-btn{display:grid}
+  .ticker .date{display:none}
+}
+@media (max-width:620px){
+  .wrap{padding:0 18px}
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div:nth-child(3){border-left:0;padding-left:0}
+  .search{margin-left:0;width:100%}.search input{width:100%}
+  form .row{grid-template-columns:1fr}
+  .lead .body{padding:22px}
+  .brand small{display:none}
+  section{padding:52px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="wrap">
+    <div class="live"><span class="dot"></span>Ροή</div>
+    <div class="track"><div class="rail" id="rail"></div></div>
+    <div class="date" id="today"></div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <span class="mono">ΕΚ</span>
+      <span><b>Εύη Κατσώλη</b><small>Δημοσιογράφος · Ρεπόρτερ</small></span>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#latest">Ρεπορτάζ</a>
+      <a href="#archive">Αρχείο</a>
+      <a href="#profile">Βιογραφικό</a>
+      <a href="#outlets">Μέσα</a>
+      <a href="#contact">Επικοινωνία</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="theme" aria-label="Αλλαγή θέματος">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Μενού">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-deco"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Ρεπορτάζ · Έρευνα · Αρθρογραφία</span>
+        <h1>Εύη<br>Κατσώλη<em>.</em><br><em>Η είδηση,</em> από κοντά.</h1>
+        <p class="lede">Δημοσιογράφος με σταθερή παρουσία στην ειδησεογραφία πρώτης γραμμής. Εδώ θα βρείτε τα πρόσφατα ρεπορτάζ, το αρχείο δημοσιεύσεων και τρόπους επικοινωνίας.</p>
+        <div class="cta">
+          <a class="btn solid" href="#latest">Τελευταία ρεπορτάζ →</a>
+          <a class="btn ghost" href="#profile">Γνωρίστε με</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <!-- Αντικαταστήστε με φωτογραφία: <img src="evi.jpg" alt="Εύη Κατσώλη" style="width:100%;height:100%;object-fit:cover"> -->
+        <span class="ph-note">Θέση φωτογραφίας</span>
+        <span class="ph">ΕΚ</span>
+        <div class="badge-float">
+          <span class="num" data-count="1250">0</span>
+          <small>δημοσιεύσεις σε<br>ειδησεογραφικά μέσα</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest -->
+  <section id="latest" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Κύριο θέμα</span><h2>Τελευταίο ρεπορτάζ</h2></div>
+        <a class="more" href="#archive">Όλο το αρχείο →</a>
+      </div>
+      <div class="lead-grid">
+        <a class="lead" id="lead" href="#"></a>
+        <div>
+          <span class="eyebrow">Πρόσφατα</span>
+          <ol class="numbered" id="numbered" style="margin-top:18px"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Archive -->
+  <section id="archive" class="archive">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Αρχείο δημοσιεύσεων</span><h2>Ρεπορτάζ & Γνώμη</h2></div>
+        <span class="meta" id="count"></span>
+      </div>
+      <div class="filters" id="filters">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Αναζήτηση άρθρων…">
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="load"><button class="btn ghost" id="more" style="background:none;cursor:pointer;color:var(--ink)">Περισσότερα άρθρα</button></div>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile" class="profile">
+    <div class="wrap">
+      <div>
+        <p class="quote">Η δημοσιογραφία ξεκινά εκεί που τελειώνει το δελτίο τύπου — στον δρόμο, στις μαρτυρίες, στα στοιχεία.
+          <cite>— ΕΥΗ ΚΑΤΣΩΛΗ</cite></p>
+      </div>
+      <div class="bio">
+        <span class="eyebrow">Επαγγελματικό προφίλ</span>
+        <h2>Λίγα λόγια για μένα</h2>
+        <p>[Σύντομο βιογραφικό: χρόνια εμπειρίας, ειδίκευση — π.χ. κοινωνικό, αστυνομικό ή πολιτικό ρεπορτάζ — και τα μέσα στα οποία δραστηριοποιείται σήμερα.]</p>
+        <p>[Προηγούμενη εμπειρία σε τηλεόραση, ραδιόφωνο ή έντυπο τύπο, σπουδές και διακρίσεις.]</p>
+        <div class="stats">
+          <div><b data-count="1250">0</b><small>Άρθρα</small></div>
+          <div><b data-count="5">0</b><small>Μέσα</small></div>
+          <div><b data-count="12">0</b><small>Χρόνια</small></div>
+          <div><b data-count="60">0</b><small>Έρευνες</small></div>
+        </div>
+        <ul class="timeline">
+          <li><span class="yr">20XX – σήμερα</span><div><b>[Μέσο]</b><span>Ρεπόρτερ / Συντάκτρια</span></div></li>
+          <li><span class="yr">20XX – 20XX</span><div><b>[Μέσο]</b><span>Ρεπόρτερ</span></div></li>
+          <li><span class="yr">20XX – 20XX</span><div><b>[Μέσο]</b><span>Συντάκτρια ειδήσεων</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outlets -->
+  <div class="outlets" id="outlets">
+    <div class="wrap">
+      <span class="lbl">Δημοσιεύσεις σε</span>
+      <a class="logo" href="#">[Μέσο 1]</a>
+      <a class="logo" href="#">[Μέσο 2]</a>
+      <a class="logo" href="#">[Μέσο 3]</a>
+      <a class="logo" href="#">[Μέσο 4]</a>
+      <a class="logo" href="#">[Μέσο 5]</a>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div>
+      <span class="eyebrow">Επικοινωνία</span>
+      <h2>Έχετε μια ιστορία<br><em>που πρέπει να ειπωθεί;</em></h2>
+      <p>Για πληροφορίες, καταγγελίες, συνεργασίες ή συνεντεύξεις, στείλτε μήνυμα. Η εμπιστευτικότητα των πηγών είναι δεδομένη.</p>
+      <div class="socials">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.7 3h3.1l-6.8 7.7L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9L17.7 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.1 14.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2h-3.4C10.4 2 10 4.7 10 6.4v2.1H7.5V12H10v10h4V12h3l.5-3.5H14z"/></svg></a>
+      </div>
+    </div>
+    <form id="form">
+      <div class="row">
+        <input name="name" placeholder="Ονοματεπώνυμο" required>
+        <input name="email" type="email" placeholder="Email" required>
+      </div>
+      <select name="topic">
+        <option>Πληροφορία / Καταγγελία</option>
+        <option>Συνεργασία</option>
+        <option>Συνέντευξη</option>
+        <option>Άλλο</option>
+      </select>
+      <textarea name="msg" placeholder="Το μήνυμά σας…" required></textarea>
+      <button type="submit">Αποστολή μηνύματος →</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Εύη Κατσώλη · Με επιφύλαξη παντός δικαιώματος</span>
+    <nav><a href="#latest">Ρεπορτάζ</a><a href="#archive">Αρχείο</a><a href="#profile">Βιογραφικό</a><a href="#contact">Επικοινωνία</a></nav>
+  </div>
+</footer>
+
+<button class="icon-btn to-top" id="toTop" aria-label="Επάνω">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* ============================================================
+   ΔΕΔΟΜΕΝΑ — ΔΕΙΓΜΑΤΙΚΑ ΑΡΘΡΑ (placeholders)
+   Αντικαταστήστε με τα πραγματικά άρθρα: τίτλος, μέσο, κατηγορία,
+   ημερομηνία (YYYY-MM-DD), περίληψη και σύνδεσμος.
+   ============================================================ */
+const CONTACT_EMAIL = "info@example.gr"; // ← email παραλαβής μηνυμάτων
+const ARTICLES = [
+  {t:"Δείγμα κύριου θέματος: Μεγάλη έρευνα για τις συνθήκες στα δημόσια νοσοκομεία της Αττικής – Τι καταγγέλλουν γιατροί και νοσηλευτές", src:"[Μέσο]", cat:"Κοινωνία", d:"2026-12-16", x:"Εδώ εμφανίζεται η περίληψη του πιο πρόσφατου ρεπορτάζ. Δύο με τρεις προτάσεις που δίνουν στον αναγνώστη την ουσία της ιστορίας και τον προσκαλούν να διαβάσει ολόκληρο το κείμενο στο μέσο όπου δημοσιεύθηκε.", url:"#"},
+  {t:"Δείγμα: Νέα μέτρα για την οδική ασφάλεια στα αστικά κέντρα – Τι αλλάζει από τον Ιανουάριο", src:"[Μέσο]", cat:"Κοινωνία", d:"2026-12-15", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Δείγμα: Στη Βουλή το νομοσχέδιο για την ψηφιακή διακυβέρνηση – Οι βασικές αλλαγές", src:"[Μέσο]", cat:"Πολιτική", d:"2026-12-15", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Δείγμα: Ακρίβεια στο ράφι – Πώς διαμορφώνονται οι τιμές στα βασικά αγαθά ενόψει εορτών", src:"[Μέσο]", cat:"Οικονομία", d:"2026-12-14", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Δείγμα: Εξάρθρωση κυκλώματος απάτης μέσω διαδικτύου – Πώς δρούσαν οι επιτήδειοι", src:"[Μέσο]", cat:"Αστυνομικό", d:"2026-12-14", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Γνώμη — Δείγμα: Η εμπιστοσύνη στους θεσμούς δεν χτίζεται με ανακοινώσεις", src:"[Μέσο]", cat:"Γνώμη", d:"2026-12-13", x:"Σύντομη περίληψη του άρθρου γνώμης.", url:"#"},
+  {t:"Δείγμα: Η ευρωπαϊκή συζήτηση για το μεταναστευτικό και η θέση της Ελλάδας", src:"[Μέσο]", cat:"Διεθνή", d:"2026-12-12", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Δείγμα: Σχολεία χωρίς θέρμανση στη Βόρεια Ελλάδα – Οι γονείς ζητούν λύσεις", src:"[Μέσο]", cat:"Κοινωνία", d:"2026-12-11", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Δείγμα: Ο προϋπολογισμός του 2027 και τα μέτρα στήριξης για τα νοικοκυριά", src:"[Μέσο]", cat:"Οικονομία", d:"2026-12-10", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Δείγμα: Δικαστική απόφαση-σταθμός για τα εργασιακά δικαιώματα", src:"[Μέσο]", cat:"Δικαστικό", d:"2026-12-09", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Γνώμη — Δείγμα: Τι μας δίδαξε η χρονιά που φεύγει", src:"[Μέσο]", cat:"Γνώμη", d:"2026-12-08", x:"Σύντομη περίληψη του άρθρου γνώμης.", url:"#"},
+  {t:"Δείγμα: Νέα πρόγραμμα κατάρτισης για νέους ανέργους – Πώς θα γίνουν οι αιτήσεις", src:"[Μέσο]", cat:"Κοινωνία", d:"2026-12-07", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Δείγμα: Οι διπλωματικές επαφές της εβδομάδας και τι σημαίνουν για την περιοχή", src:"[Μέσο]", cat:"Διεθνή", d:"2026-12-06", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Δείγμα: Η δίκη της χρονιάς – Τι κατέθεσαν οι μάρτυρες στη σημερινή συνεδρίαση", src:"[Μέσο]", cat:"Δικαστικό", d:"2026-12-05", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"},
+  {t:"Δείγμα: Αυτοδιοίκηση – Οι δήμαρχοι ζητούν περισσότερους πόρους για την πολιτική προστασία", src:"[Μέσο]", cat:"Πολιτική", d:"2026-12-04", x:"Σύντομη περίληψη του άρθρου που βοηθά τον αναγνώστη να αποφασίσει αν θα το διαβάσει.", url:"#"}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const MONTHS = ["Ιαν","Φεβ","Μαρ","Απρ","Μαΐ","Ιουν","Ιουλ","Αυγ","Σεπ","Οκτ","Νοε","Δεκ"];
+const fmt = d => { const x = new Date(d); return `${x.getDate()} ${MONTHS[x.getMonth()]} ${x.getFullYear()}`; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PALETTE = {
+  "Κοινωνία":["#C4502F","#E9A06A"], "Πολιτική":["#16213A","#4F6A9A"], "Οικονομία":["#B88A2E","#E8CF8A"],
+  "Αστυνομικό":["#2B2F3A","#8A5A4A"], "Δικαστικό":["#5A3E5D","#B98AA5"], "Διεθνή":["#245B5E","#7FB5AE"], "Γνώμη":["#7A2E2E","#D68C6A"]
+};
+const art = (cat, seed) => {
+  const [a,b] = PALETTE[cat] || ["#16213A","#C4502F"];
+  const ang = (seed * 47) % 360;
+  return `background:
+    repeating-linear-gradient(${ang}deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px),
+    radial-gradient(circle at ${20+seed*13%60}% ${30+seed*7%50}%,${b},transparent 60%),
+    linear-gradient(${ang}deg,${a},${b})`;
+};
+const thumb = (a,i) => `<div class="thumb"><div class="art" style="${art(a.cat,i+1)}"></div><span class="cat">${esc(a.cat)}</span></div>`;
+const meta = a => `<div class="meta"><span class="src">${esc(a.src)}</span><span>·</span><span>${fmt(a.d)}</span></div>`;
+
+/* ---------- date + ticker ---------- */
+const now = new Date();
+$("#today").textContent = now.toLocaleDateString("el-GR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("#yr").textContent = now.getFullYear();
+const tick = ARTICLES.slice(0,6).map(a => `<span>${esc(a.t)}</span>`).join("");
+$("#rail").innerHTML = tick + tick;
+
+/* ---------- lead + numbered ---------- */
+const sorted = [...ARTICLES].sort((a,b) => b.d.localeCompare(a.d));
+const L = sorted[0];
+const lead = $("#lead");
+lead.href = L.url;
+lead.innerHTML = `${thumb(L,0)}<div class="body">${meta(L)}<h3>${esc(L.t)}</h3><p>${esc(L.x)}</p><span class="read">Ανάγνωση ρεπορτάζ →</span></div>`;
+$("#numbered").innerHTML = sorted.slice(1,6).map(a =>
+  `<li><a href="${esc(a.url)}"><div class="meta"><span class="eyebrow" style="font-size:.66rem">${esc(a.cat)}</span><span>· ${fmt(a.d)}</span></div><h4>${esc(a.t)}</h4></a></li>`).join("");
+
+/* ---------- archive ---------- */
+const cats = ["Όλα", ...new Set(ARTICLES.map(a => a.cat))];
+let cur = "Όλα", q = "", shown = 6;
+const filters = $("#filters");
+cats.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "chip" + (c === cur ? " on" : "");
+  b.textContent = c;
+  b.onclick = () => { cur = c; shown = 6; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); render(); };
+  filters.insertBefore(b, filters.querySelector(".search"));
+});
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function render(){
+  const list = sorted.filter(a => (cur === "Όλα" || a.cat === cur) && (!q || norm(a.t + " " + a.x).includes(norm(q))));
+  $("#count").textContent = `${list.length} ${list.length === 1 ? "δημοσίευση" : "δημοσιεύσεις"}`;
+  $("#grid").innerHTML = list.length
+    ? list.slice(0, shown).map((a,i) => `<a class="card" href="${esc(a.url)}" style="animation-delay:${(i%6)*50}ms">${thumb(a,i+3)}<div class="body">${meta(a)}<h3>${esc(a.t)}</h3><p>${esc(a.x)}</p><span class="read">Ανάγνωση →</span></div></a>`).join("")
+    : `<div class="empty">Δεν βρέθηκαν άρθρα για «${esc(q)}».</div>`;
+  $("#more").style.display = list.length > shown ? "" : "none";
+}
+$("#q").addEventListener("input", e => { q = e.target.value.trim(); shown = 6; render(); });
+$("#more").onclick = () => { shown += 6; render(); };
+render();
+
+/* ---------- counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count, t0 = performance.now();
+  const step = t => { const p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString("el-GR"); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); io.unobserve(el);
+}), {threshold:.5});
+document.querySelectorAll("[data-count]").forEach(el => io.observe(el));
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+try { const saved = localStorage.getItem("ek-theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+$("#theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "" : "dark";
+  try { localStorage.setItem("ek-theme", root.dataset.theme); } catch (e) {}
+};
+
+/* ---------- nav ---------- */
+$("#menu").onclick = () => $("#nav").classList.toggle("open");
+document.querySelectorAll("#nav a").forEach(a => a.onclick = () => $("#nav").classList.remove("open"));
+const secs = ["latest","archive","profile","outlets","contact"].map(id => document.getElementById(id));
+addEventListener("scroll", () => {
+  $("#toTop").classList.toggle("show", scrollY > 700);
+  let curId = "";
+  secs.forEach(s => { if (s.getBoundingClientRect().top < 140) curId = s.id; });
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + curId));
+}, {passive:true});
+$("#toTop").onclick = () => scrollTo({top:0});
+
+/* ---------- contact form (mailto) ---------- */
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = `${f.get("msg")}\n\n— ${f.get("name")} (${f.get("email")})`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(f.get("topic"))}&body=${encodeURIComponent(body)}`;
+  $("#formMsg").textContent = "Ανοίγει το πρόγραμμα email σας για την αποστολή…";
+};
+</script>
+</body>
+</html>
